@@ -1,0 +1,65 @@
+CLOUD SECURITY TOOL MASTERY PROJECT
+==================================
+
+1. TRIVY - Docker Image Scan
+Tool: Trivy
+Target: auto-dealer-cicd-app:latest
+Result: Vulnerability scan completed.
+Evidence: trivy-scan/auto-dealer-scan.json
+
+2. CHECKOV - Terraform Security Scan
+Tool: Checkov
+Target: main.tf
+Test: AWS S3 bucket public access configuration.
+Evidence: checkov-scan/checkov-report.json
+
+3. DOCKER - Container Security Assessment
+Container: auto-dealer-app
+Status: Running
+Privileged: False
+ReadOnlyRootfs: False
+Observation: Read-only root filesystem is not enabled.
+
+4. DOCKER LOG ANALYSIS
+Tool: Docker logs
+Target: auto-dealer-app
+Observation: Application startup messages found.
+No matching error, warning, failed, unauthorized or denied
+entries were found by the grep check.
+
+5. RECOMMENDATIONS
+- Review and fix HIGH and CRITICAL vulnerabilities.
+- Enable S3 public access blocking.
+- Use read-only container filesystem where possible.
+- Monitor container logs regularly.
+- Follow least-privilege security principles.
+
+7. CHECKOV DETAILED SCAN RESULTS
+
+Total checks: 16
+Passed checks: 5
+Failed checks: 11
+
+FAILED SECURITY CHECKS:
+1. CKV_AWS_55 - Ignore public ACLs is disabled.
+2. CKV_AWS_54 - Block public policy is disabled.
+3. CKV_AWS_53 - Block public ACLs is disabled.
+4. CKV_AWS_56 - Restrict public buckets is disabled.
+5. CKV2_AWS_62 - Event notifications are not configured.
+6. CKV_AWS_21 - S3 bucket versioning is not enabled.
+7. CKV2_AWS_61 - Lifecycle configuration is missing.
+8. CKV_AWS_145 - Default KMS encryption is not configured.
+9. CKV2_AWS_6 - Public access block configuration is missing.
+10. CKV_AWS_18 - S3 access logging is not enabled.
+11. CKV_AWS_144 - Cross-region replication is not enabled.
+
+RECOMMENDATIONS:
+- Enable all S3 public access block settings.
+- Enable bucket versioning.
+- Configure encryption using AWS KMS where required.
+- Enable access logging and event notifications.
+- Configure lifecycle policies.
+- Evaluate cross-region replication for disaster recovery.
+
+Note: Findings are from a local Terraform security test.
+No AWS resources were deployed for this assessment.
